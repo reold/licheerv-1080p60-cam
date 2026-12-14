@@ -1,0 +1,34 @@
+{
+  "name": "oneplus-replacement-imx766-mock",
+  "note": "MOCK module descriptor: a OnePlus replacement camera module (IMX766) written as data, so the same node code can drive it without a rebuild. This is a descriptor, not a driver. Reality check from the research log section 6: Rockchip's GPL kernel has drivers/media/i2c/imx766.c, but the CVITEK SG2002 stack has no IMX766 driver, and no published port exists. So this profile is used for two honest things: (1) camprobe reads the real EEPROM at 0x50 and compares the first bytes, so a fake module fails; (2) capture must still be offered 1920x1080@60 by the kernel, or the run fails. Do not expect video from this profile until a CVITEK sensor driver exists.",
+  "module": {
+    "sensor": "IMX766",
+    "description": "OnePlus replacement module, 4-lane, EEPROM at 0x50, VCM/OIS at 0x72, sensor at 0x1a",
+    "i2c_bus": "/dev/i2c-0",
+    "sensor_addr": 26,
+    "eeprom_addr": 80,
+    "vcm_addr": 114,
+    "eeprom_expected_prefix": "",
+    "eeprom_bytes": 128
+  },
+  "mode": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "bit_depth": 10
+  },
+  "mipi": {
+    "lanes": 4,
+    "lane_mbps": 1248.0,
+    "blanking_factor": 1.15,
+    "link_efficiency": 0.9,
+    "source": "Rockchip GPL imx766.c link frequencies 350/436/1248 MHz, 4 lanes (research log section 6)"
+  },
+  "required_evidence": [
+    "hw.device",
+    "hw.format",
+    "hw.interval",
+    "hw.fps",
+    "mux.frames"
+  ]
+}

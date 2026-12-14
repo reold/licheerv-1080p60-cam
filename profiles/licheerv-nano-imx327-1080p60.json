@@ -1,0 +1,37 @@
+{
+  "name": "licheerv-nano-imx327-1080p60",
+  "note": "Target build: LicheeRV Nano W (SG2002) plus an IMX327 STARVIS module that already has a CVITEK driver. MJPEG out, 1080p60. The IMX327 is chosen because the research log section 12 lists it as a community-supported CVITEK sensor, and because it is a native 1080p60 STARVIS part. Confirm the lane rate in the MIPI section against the exact module datasheet before you buy: those two numbers are the only declared inputs that decide the link check.",
+  "module": {
+    "sensor": "IMX327",
+    "description": "STARVIS 2MP CSI module, 2 lane, MIPI CSI-2",
+    "i2c_bus": "/dev/i2c-1",
+    "sensor_addr": 26,
+    "eeprom_addr": 80,
+    "vcm_addr": null,
+    "eeprom_expected_prefix": "",
+    "eeprom_bytes": 128
+  },
+  "mode": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "bit_depth": 10
+  },
+  "mipi": {
+    "lanes": 2,
+    "lane_mbps": 1440.0,
+    "blanking_factor": 1.15,
+    "link_efficiency": 0.9,
+    "source": "IMX327 datasheet 1080p60 2-lane mode; confirm against the module you buy"
+  },
+  "required_evidence": [
+    "hw.device",
+    "hw.format",
+    "hw.interval",
+    "hw.fps",
+    "hw.drops",
+    "hw.errors",
+    "mux.fps",
+    "mux.frames"
+  ]
+}

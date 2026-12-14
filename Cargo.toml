@@ -1,0 +1,33 @@
+[package]
+name = "oneplus-isp-node"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "1080p60 camera node for LicheeRV Nano (SG2002). OnePlus replacement module as data, real V4L2 + I2C + FOSS muxer, and a verifier that fails closed."
+license = "MIT"
+
+[[bin]]
+name = "camd"
+path = "src/bin/camd.rs"
+
+[[bin]]
+name = "camverify"
+path = "src/bin/camverify.rs"
+
+[[bin]]
+name = "camprobe"
+path = "src/bin/camprobe.rs"
+
+# No bindgen, no libclang, no C toolchain: only libc. This builds on a
+# 2-core SG2002 board with nothing but rustc and cargo.
+[dependencies]
+libc = "0.2"
+i2cdev = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
