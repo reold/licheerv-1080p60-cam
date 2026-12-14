@@ -1,4 +1,4 @@
-//! oneplus-isp-node: a 1080p60 camera node for the LicheeRV Nano (SG2002).
+//! licheerv-1080p60-cam: a 1080p60 camera node for the LicheeRV Nano (SG2002).
 //!
 //! Design rule of this crate: **no simulated data path**. Every number that the
 //! verifier accepts must come from a real Linux device: V4L2, I2C, or a real

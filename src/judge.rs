@@ -307,7 +307,7 @@ pub fn judge(s: &Session) -> Verdict {
                 .as_ref()
                 .map(|g| g.samples > 0 && g.csv_path.ends_with(".csv"))
                 .unwrap_or(false)
-                && rate.map(|r| r >= 120.0 && r <= 260.0).unwrap_or(false),
+                && rate.map(|r| (120.0..=260.0).contains(&r)).unwrap_or(false),
             match (s.gyro.as_ref(), rate) {
                 (None, _) => "gyro requested but no log was written".to_string(),
                 (Some(g), r) => format!(

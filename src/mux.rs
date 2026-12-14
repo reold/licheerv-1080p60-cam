@@ -20,8 +20,10 @@ pub struct MuxSpec {
 }
 
 pub fn mux(spec: &MuxSpec) -> Result<MuxResult> {
-    let mut res = MuxResult::default();
-    res.output_path = spec.output.display().to_string();
+    let mut res = MuxResult {
+        output_path: spec.output.display().to_string(),
+        ..MuxResult::default()
+    };
 
     let ffmpeg_args = vec![
         "-hide_banner".to_string(),

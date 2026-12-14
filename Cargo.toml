@@ -1,10 +1,16 @@
 [package]
-name = "oneplus-isp-node"
+name = "licheerv-1080p60-cam"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 description = "1080p60 camera node for LicheeRV Nano (SG2002). OnePlus replacement module as data, real V4L2 + I2C + FOSS muxer, and a verifier that fails closed."
 license = "MIT"
+
+# The crate name would be licheerv_1080p60_cam. Keep a short library name
+# for the imports in src/bin and tests.
+[lib]
+name = "licheerv_cam"
+path = "src/lib.rs"
 
 [[bin]]
 name = "camd"

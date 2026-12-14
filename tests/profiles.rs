@@ -1,7 +1,7 @@
 //! The shipped profiles must load, validate, and pass their own declared
 //! budget. A profile that cannot be checked is rejected at load time.
 
-use oneplus_isp_node::profile::Profile;
+use licheerv_cam::profile::Profile;
 use std::path::Path;
 
 fn load(name: &str) -> Profile {

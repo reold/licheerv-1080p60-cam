@@ -3,9 +3,9 @@
 //! failure. A test here proves the *rule* works; it does not prove a camera
 //! works. Only a run on the board does that.
 
-use oneplus_isp_node::judge::{judge, measured_fps};
-use oneplus_isp_node::profile::BudgetReport;
-use oneplus_isp_node::report::{GyroResult, MuxResult, Session};
+use licheerv_cam::judge::{judge, measured_fps};
+use licheerv_cam::profile::BudgetReport;
+use licheerv_cam::report::{GyroResult, MuxResult, Session};
 
 fn budget() -> BudgetReport {
     BudgetReport {
@@ -77,7 +77,7 @@ fn good() -> Session {
     }
 }
 
-fn failed(v: &oneplus_isp_node::Verdict) -> Vec<&str> {
+fn failed(v: &licheerv_cam::Verdict) -> Vec<&str> {
     v.checks
         .iter()
         .filter(|c| c.critical && !c.pass)

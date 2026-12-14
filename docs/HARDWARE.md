@@ -72,7 +72,7 @@ sudo apt install -y build-essential ffmpeg v4l-utils i2c-tools curl
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 . "$HOME/.cargo/env"
 
-git clone <this repo> && cd oneplus-isp-node   # or copy the folder over scp
+git clone <this repo> && cd licheerv-1080p60-cam   # or copy the folder over scp
 CARGO_BUILD_JOBS=2 cargo build --release
 ```
 

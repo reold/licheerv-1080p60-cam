@@ -28,17 +28,19 @@ where it is now, and what to do next.
 
 ## Where we are
 
-Built and tested on x86_64 Linux (Rust 1.100.1):
+Built and tested on x86_64 Linux (Rust 1.100.1; `Cargo.toml` sets the
+minimum to 1.75):
 
 - `src/v4l2.rs`: V4L2 layer, `libc` only. Ioctl numbers are computed from
   struct sizes with the kernel `_IOC` rules, so they are correct on 32-bit ARM
-  too. Tests pin the numbers to `videodev2.h` values.
+  too. Tests pin the numbers to `videodev2.h` values. Those two tests are
+  `#[cfg(target_pointer_width = "64")]`, because the 32-bit sizes differ.
 - `src/capture.rs`: open, QUERYCAP, S_FMT, S_PARM, REQBUFS, QUERYBUF, mmap,
   QBUF, DQBUF, STREAMON/OFF; per-frame CSV; drop and error counting.
 - `src/mux.rs`: runs `ffmpeg` then `ffprobe` and records the exact command
   lines as provenance.
 - `src/gyro.rs`: MPU6050 over `i2cdev`, `CLOCK_MONOTONIC`, Gyroflow CSV.
-- `src/judge.rs`: 15 rules, each marked `measured` or `declared`. Missing
+- `src/judge.rs`: 16 rules, each marked `measured` or `declared`. Missing
   evidence fails. `tests/judge_rules.rs` breaks one value at a time and
   demands the matching failure (19 tests). `tests/profiles.rs` checks the
   shipped profiles (4 tests).

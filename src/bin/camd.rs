@@ -3,8 +3,8 @@
 //! Exit 0 = PASS (hardware evidence met the spec), 1 = FAIL, 2 = BLOCKED
 //! (hardware or a FOSS binary is missing, so nothing was proven).
 
-use oneplus_isp_node::is_blocked;
-use oneplus_isp_node::node::{execute, parse_args, usage, Parsed};
+use licheerv_cam::is_blocked;
+use licheerv_cam::node::{execute, parse_args, usage, Parsed};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();

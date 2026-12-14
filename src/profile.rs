@@ -168,10 +168,10 @@ mod tests {
     fn sg2002_1080p60_budget_is_consistent_with_the_report() {
         // 1920 x 1080 x 60 = 124.4 million pixels a second (report section 1).
         assert_eq!(1920.0 * 1080.0 * 60.0, 124_416_000.0);
-        assert!(124_416_000.0 <= SG2002_ISP_PIX_S);
-        assert!(124_416_000.0 <= SG2002_JPEG_PIX_S);
+        const _: () = assert!(124_416_000.0 <= SG2002_ISP_PIX_S);
+        const _: () = assert!(124_416_000.0 <= SG2002_JPEG_PIX_S);
         assert_eq!(SG2002_JPEG_PIX_S, 139_968_000.0);
         // But 1080p at 120 fps does not fit the stock rating.
-        assert!(1920.0 * 1080.0 * 120.0 > SG2002_JPEG_PIX_S);
+        const _: () = assert!(1920.0 * 1080.0 * 120.0 > SG2002_JPEG_PIX_S);
     }
 }

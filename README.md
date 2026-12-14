@@ -1,4 +1,4 @@
-# oneplus-isp-node
+# licheerv-1080p60-cam
 
 A 1080p60 camera node for the **LicheeRV Nano (SG2002)**, written in Rust.
 It drives a real camera module, writes a real MJPEG stream, muxes it with
@@ -33,11 +33,15 @@ code. To change the module you change a file, not the program.
 | `mux.fps` | measured | `ffprobe` says 60.000 |
 | `mux.frames` | measured | `ffprobe` frame count equals captured frame count |
 | `gyro.log` | measured | 120 to 260 Hz, optional, warning only |
+| `budget.present` | declared | the profile budget loaded, so the rows below exist |
 | `budget.isp` | declared | 124.4 Mpix/s fits the 5M@30 ISP rating |
 | `budget.jpeg` | declared | 124.4 Mpix/s fits the 2880x1620@30 JPEG rating |
 | `budget.mipi` | declared | payload fits the declared link budget |
 
 ## Commands
+
+Need Rust 1.75 or newer (`rust-version` in `Cargo.toml`). Built and tested
+here with 1.100.1.
 
 ```
 cargo build --release
@@ -96,7 +100,8 @@ tests/           judge rules and profile arithmetic
 time. On a 2-core board that is slow and fragile. `src/v4l2.rs` needs only
 `libc`. Its ioctl numbers are computed from struct sizes with the kernel macro
 rules, so they stay correct on 32-bit ARM. The tests pin them to the values in
-`videodev2.h`.
+`videodev2.h` on a 64-bit ABI; on 32-bit ARM the sizes differ, so those two
+tests are skipped there.
 
 ## Limits, stated plainly
 

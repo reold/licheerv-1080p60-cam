@@ -85,7 +85,7 @@ pub fn log(spec: &GyroSpec) -> Result<GyroResult> {
     let mut buf = [0u8; 14];
 
     while start.elapsed().as_nanos() < spec.duration_ns as u128 {
-        let mut reg = REG_ACCEL_XOUT_H;
+        let reg = REG_ACCEL_XOUT_H;
         if dev.write(&[reg]).is_err() {
             errors += 1;
             break;
@@ -97,9 +97,6 @@ pub fn log(spec: &GyroSpec) -> Result<GyroResult> {
                 continue;
             }
         }
-        reg = 0;
-        let _ = reg;
-
         let t = now_ns().saturating_sub(base) as f64 / 1e9;
         let ax = be16(buf[0], buf[1]) as f32 / ACCEL_SCALE * 9.806_65;
         let ay = be16(buf[2], buf[3]) as f32 / ACCEL_SCALE * 9.806_65;

@@ -8,11 +8,11 @@
 //! including on a laptop in CI. The verdict is computed from the stored
 //! measurements, so it cannot be improved by where it runs.
 
-use oneplus_isp_node::judge::judge;
-use oneplus_isp_node::is_blocked;
-use oneplus_isp_node::node::{execute, parse_args, usage, Parsed};
-use oneplus_isp_node::profile::Profile;
-use oneplus_isp_node::report::Session;
+use licheerv_cam::judge::judge;
+use licheerv_cam::is_blocked;
+use licheerv_cam::node::{execute, parse_args, usage, Parsed};
+use licheerv_cam::profile::Profile;
+use licheerv_cam::report::Session;
 
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();

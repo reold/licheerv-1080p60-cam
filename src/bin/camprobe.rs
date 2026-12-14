@@ -6,7 +6,7 @@
 //!   camprobe --module --bus /dev/i2c-1 --addr 0x50 --len 128
 //!   camprobe --gyro /dev/i2c-1
 
-use oneplus_isp_node::{capture, gyro, mux};
+use licheerv_cam::{capture, gyro, mux};
 use std::path::Path;
 use std::process::Command;
 

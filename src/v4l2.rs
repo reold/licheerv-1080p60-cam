@@ -263,8 +263,10 @@ impl V4l2StreamParm {
             type_,
             body: V4l2ParmBody { raw: [0u8; 200] },
         };
-        let mut c = V4l2CaptureParm::default();
-        c.timeperframe = interval;
+        let c = V4l2CaptureParm {
+            timeperframe: interval,
+            ..V4l2CaptureParm::default()
+        };
         p.body = V4l2ParmBody { capture: c };
         p
     }
@@ -422,6 +424,12 @@ mod tests {
     // These are the numbers the kernel header produces on a 64-bit Linux ABI.
     // If one of them changes, a struct layout changed and the node would fail
     // on the board with ENOTTY. The test is the early warning.
+    //
+    // On 32-bit ARM the sizes are smaller (4-byte pointers, 8-byte timeval),
+    // so the pinned values do not apply. The code computes its ioctl numbers
+    // from the real sizes, so it stays correct there; only these asserts are
+    // 64-bit only. Run the rest of the suite on the board.
+    #[cfg(target_pointer_width = "64")]
     #[test]
     fn struct_sizes_match_the_kernel_abi() {
         assert_eq!(size_of::<V4l2Capability>(), 104);
@@ -431,6 +439,7 @@ mod tests {
         assert_eq!(size_of::<V4l2Buffer>(), 88);
     }
 
+    #[cfg(target_pointer_width = "64")]
     #[test]
     fn ioctl_numbers_match_videodev2_h() {
         assert_eq!(VIDIOC_QUERYCAP, 0x8068_5600);
